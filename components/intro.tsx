@@ -7,8 +7,8 @@ import { ImAttachment } from "react-icons/im";
 import { MdEmail } from "react-icons/md";
 import Link from "next/link";
 import { FaGithubSquare } from "react-icons/fa";
+import { captureEvent } from "@/lib/analytics";
 import { useSectionInView } from "@/lib/hooks";
-import posthog from "posthog-js";
 
 export default function Intro() {
   const { ref } = useSectionInView("Home", 0.2);
@@ -16,12 +16,7 @@ export default function Intro() {
   const captureContactLinkClick = (
     contactMethod: "email" | "resume" | "linkedin" | "github",
   ) => {
-    if (
-      process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN &&
-      process.env.NEXT_PUBLIC_POSTHOG_HOST
-    ) {
-      posthog.capture("contact_link_clicked", { contact_method: contactMethod });
-    }
+    captureEvent("contact_link_clicked", { contact_method: contactMethod });
   };
   return (
     <section

@@ -1,29 +1,37 @@
 "use client";
 
-import posthog from "posthog-js";
-
-const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;
-const host = process.env.NEXT_PUBLIC_POSTHOG_HOST;
-
-if (typeof window !== "undefined") {
-  if (token && host) {
-    posthog.init(token, {
-      api_host: host,
-      capture_exceptions: true,
-      defaults: "2025-05-24",
-      debug: process.env.NODE_ENV === "development",
-    });
-  } else if (process.env.NODE_ENV === "development") {
-    const missingVariable = token
-      ? "NEXT_PUBLIC_POSTHOG_HOST"
-      : "NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN";
-
-    console.error(
-      `${missingVariable} variable required by PostHog is missing or un-configured, this causes events to be silently missed. This error stops appearing once ${missingVariable} is configured`,
-    );
-  }
-}
+import { initAnalytics } from "@/lib/analytics";
+import { useEffect } from "react";
 
 export default function PostHogInit() {
+  useEffect(() => {
+    let cancelled = false;
+    let idleId: number | undefined;
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+
+    const schedule = () => {
+      if (cancelled) return;
+      void initAnalytics();
+    };
+
+    if (typeof window.requestIdleCallback === "function") {
+      idleId = window.requestIdleCallback(schedule, { timeout: 4000 });
+    } else {
+      timeoutId = setTimeout(schedule, 1);
+    }
+
+    return () => {
+      cancelled = true;
+
+      if (idleId !== undefined && typeof window.cancelIdleCallback === "function") {
+        window.cancelIdleCallback(idleId);
+      }
+
+      if (timeoutId !== undefined) {
+        clearTimeout(timeoutId);
+      }
+    };
+  }, []);
+
   return null;
 }

@@ -5,8 +5,8 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { captureEvent } from "@/lib/analytics";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
-import posthog from "posthog-js";
 
 type ProjectProps = (typeof projectsData)[number];
 
@@ -38,15 +38,10 @@ export default function Project({
   const opacityProgess = useTransform(scrollYProgress, [0, 1], [0.6, 1]);
 
   const captureProjectLinkClick = (destination: "live_demo" | "source_code") => {
-    if (
-      process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN &&
-      process.env.NEXT_PUBLIC_POSTHOG_HOST
-    ) {
-      posthog.capture("project_link_clicked", {
-        project_title: title,
-        destination,
-      });
-    }
+    captureEvent("project_link_clicked", {
+      project_title: title,
+      destination,
+    });
   };
 
   return (
