@@ -55,3 +55,28 @@ html {
 html.dark .shiki span {
   color: var(--shiki-dark) !important;
 }
+
+@keyframes project-card-in {
+  from {
+    transform: scale(0.8);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .project-card {
+    animation: project-card-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 33%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card {
+    animation: none;
+  }
+}

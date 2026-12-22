@@ -1,27 +1,38 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
+import clsx from "clsx";
 import SectionHeading from "./section-heading";
 import { skillsData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
-import { motion } from "framer-motion";
-
-const fadeInAnimationVariants = {
-  initial: {
-    opacity: 0,
-    y: 100,
-  },
-  animate: (index: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      delay: 0.05 * index,
-    },
-  }),
-};
 
 export default function Skills() {
   const { ref } = useSectionInView("Skills");
+  const listRef = useRef<HTMLUListElement>(null);
+  const [inView, setInView] = useState(false);
+
+  useEffect(() => {
+    const el = listRef.current;
+    if (!el) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      setInView(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
@@ -30,21 +41,23 @@ export default function Skills() {
       className="mb-28 max-w-[53rem] scroll-mt-28 text-center sm:mb-40"
     >
       <SectionHeading>My skills</SectionHeading>
-      <ul className="flex flex-wrap justify-center gap-2 text-lg text-gray-800">
+      <ul
+        ref={listRef}
+        className="flex flex-wrap justify-center gap-2 text-lg text-gray-800"
+      >
         {skillsData.map((skill, index) => (
-          <motion.li
-            className="bg-white borderBlack rounded-xl px-5 py-3 dark:bg-white/10 dark:text-white/80"
+          <li
+            className={clsx(
+              "borderBlack rounded-xl bg-white px-5 py-3 transition-[opacity,transform] duration-500 ease-out motion-reduce:transition-none dark:bg-white/10 dark:text-white/80",
+              inView
+                ? "translate-y-0 opacity-100"
+                : "translate-y-[100px] opacity-0",
+            )}
+            style={{ transitionDelay: inView ? `${index * 50}ms` : "0ms" }}
             key={index}
-            variants={fadeInAnimationVariants}
-            initial="initial"
-            whileInView="animate"
-            viewport={{
-              once: true,
-            }}
-            custom={index}
           >
             {skill}
-          </motion.li>
+          </li>
         ))}
       </ul>
     </section>

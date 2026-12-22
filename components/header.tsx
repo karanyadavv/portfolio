@@ -1,5 +1,4 @@
 "use client";
-import { motion } from "framer-motion";
 import { links } from "@/lib/data";
 import Link from "next/link";
 import clsx from "clsx";
@@ -70,16 +69,10 @@ export default function Header() {
             </li>
           ))}
           {indicator && (
-            <motion.span
+            <span
               aria-hidden
-              className="absolute inset-y-1 -z-10 rounded-[4px] bg-neutral-200 dark:bg-neutral-800"
-              initial={false}
-              animate={{ left: indicator.left, width: indicator.width }}
-              transition={{
-                type: "spring",
-                stiffness: 380,
-                damping: 35,
-              }}
+              className="absolute inset-y-1 -z-10 rounded-[4px] bg-neutral-200 transition-[left,width] duration-300 ease-[cubic-bezier(0.34,1.56,0.64,1)] motion-reduce:transition-none dark:bg-neutral-800"
+              style={{ left: indicator.left, width: indicator.width }}
             />
           )}
         </ul>
