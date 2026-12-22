@@ -1,9 +1,9 @@
 import React from "react";
 import { CgWorkAlt } from "react-icons/cg";
-import lotionImg from "@/public/lotion.png";
-import rpsImg from "@/public/rps.png";
-import quizupImg from "@/public/quiz-up.png";
-import goalImg from "@/public/goal-count-down.png";
+import lotionImg from "@/public/lotion.webp";
+import rpsImg from "@/public/rps.webp";
+import quizupImg from "@/public/quiz-up.webp";
+import goalImg from "@/public/goal-count-down.webp";
 
 export const links = [
   {

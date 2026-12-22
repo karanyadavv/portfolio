@@ -4,7 +4,7 @@ import { projectsData } from "@/lib/data";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
 import posthog from "posthog-js";
 
@@ -19,6 +19,16 @@ export default function Project({
   githubUrl,
 }: ProjectProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const [showImage, setShowImage] = useState(false);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 640px)");
+    const update = () => setShowImage(mediaQuery.matches);
+
+    update();
+    mediaQuery.addEventListener("change", update);
+    return () => mediaQuery.removeEventListener("change", update);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -81,12 +91,15 @@ export default function Project({
             ))}
           </ul>
         </div>
-        <Image
-          alt="Project screenshot"
-          src={imageUrl}
-          quality={95}
-          className="absolute -right-40 top-8 hidden w-[28.25rem] rounded-t-lg shadow-2xl transition group-even:-left-40 group-even:right-[initial] group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:-rotate-2 group-hover:scale-[1.04] group-even:group-hover:translate-x-3 group-even:group-hover:translate-y-3 group-even:group-hover:rotate-2 sm:block"
-        />
+        {showImage && (
+          <Image
+            alt={`${title} screenshot`}
+            src={imageUrl}
+            quality={75}
+            sizes="452px"
+            className="absolute -right-40 top-8 w-[28.25rem] rounded-t-lg shadow-2xl transition group-even:-left-40 group-even:right-[initial] group-hover:-translate-x-3 group-hover:translate-y-3 group-hover:-rotate-2 group-hover:scale-[1.04] group-even:group-hover:translate-x-3 group-even:group-hover:translate-y-3 group-even:group-hover:rotate-2"
+          />
+        )}
       </section>
     </motion.div>
   );

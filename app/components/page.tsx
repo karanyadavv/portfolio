@@ -36,6 +36,8 @@ export default function ComponentsPage() {
                   height={600}
                   alt={component.title}
                   src={component.image}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  quality={75}
                   className="aspect-[16/10] w-full object-cover transition group-hover:scale-[1.02]"
                 />
               </div>
