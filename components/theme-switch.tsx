@@ -5,7 +5,7 @@ import React from "react";
 import { BsMoon, BsSun } from "react-icons/bs";
 
 export default function ThemeSwitch() {
-  const { theme, toggleTheme } = useTheme();
+  const { toggleTheme } = useTheme();
 
   return (
     <button
@@ -13,7 +13,8 @@ export default function ThemeSwitch() {
       onClick={toggleTheme}
       aria-label="Change color theme"
     >
-      {theme === "light" ? <BsSun /> : <BsMoon />}
+      <BsSun className="block dark:hidden" />
+      <BsMoon className="hidden dark:block" />
     </button>
   );
 }

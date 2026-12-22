@@ -14,6 +14,8 @@ const inter = Inter({
   display: "swap",
 });
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d){document.documentElement.classList.add("dark")}else{document.documentElement.classList.remove("dark")}}catch(e){}})();`;
+
 export const metadata: Metadata = {
   title: "Karan Yadav",
   description: "Frontend Developer",
@@ -46,6 +48,11 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} !scroll-smooth`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
+        />
+      </head>
       <body
         className={`font-sans font-normal antialiased text-gray-750 relative mx-auto max-w-4xl bg-gray-100 pt-28 dark:bg-stone-950 dark:text-zinc-200 dark:text-opacity-90 sm:pt-36`}
       >
