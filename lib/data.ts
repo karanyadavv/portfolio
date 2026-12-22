@@ -1,5 +1,3 @@
-import React from "react";
-import { CgWorkAlt } from "react-icons/cg";
 import lotionImg from "@/public/lotion.webp";
 import rpsImg from "@/public/rps.webp";
 import quizupImg from "@/public/quiz-up.webp";
@@ -11,16 +9,16 @@ export const links = [
     hash: "/",
   },
   {
+    name: "Experience",
+    hash: "/#experience",
+  },
+  {
     name: "Projects",
     hash: "/#projects",
   },
   {
     name: "Skills",
     hash: "/#skills",
-  },
-  {
-    name: "Experience",
-    hash: "/#experience",
   },
   {
     name: "Components",
@@ -32,18 +30,20 @@ export const experiencesData = [
   {
     title: "Software Engineer",
     location: "Kharadi, Pune",
-    description:
-      "Spearheaded web development projects leveraging React, Redux, Django, and Postgres, while streamlining deployments with Docker, Kubernetes, Terraform, and GitLab CI/CD for scalable, reliable delivery.",
-    icon: React.createElement(CgWorkAlt),
-    date: "Sep 2022 - present",
+    date: "Sep 2022 - April 2026",
+    responsibilities: [
+      "Spearheaded web development projects leveraging React, Redux, Django, and Postgres.",
+      "Streamlined deployments with Docker, Kubernetes, Terraform, and GitLab CI/CD for scalable, reliable delivery.",
+    ],
   },
   {
-    title: "Web developer",
+    title: "Web Developer",
     location: "Vikhroli, Mumbai",
-    description:
-      "Managed web content publishing and project coordination across automotive and pharmaceutical sectors using AEM and Workfront, enhancing decision-making and industry knowledge",
-    icon: React.createElement(CgWorkAlt),
     date: "Mar 2021 - Aug 2022",
+    responsibilities: [
+      "Managed web content publishing and project coordination across automotive and pharmaceutical sectors using AEM and Workfront.",
+      "Enhanced decision-making and industry knowledge.",
+    ],
   },
 ] as const;
 

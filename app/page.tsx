@@ -7,9 +7,9 @@ export default function Home() {
   return (
     <main className="relative flex flex-col items-center">
       <Intro />
+      <Experience />
       <Projects />
       <Skills />
-      <Experience />
     </main>
   );
 }

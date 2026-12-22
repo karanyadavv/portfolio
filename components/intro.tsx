@@ -22,7 +22,7 @@ export default function Intro() {
     <section
       ref={ref}
       id="home"
-      className="mb-20 mt-44 flex w-full flex-col border-y-2 border-dashed border-border py-6 md:mb-52"
+      className="mb-16 mt-44 flex w-full flex-col border-y-2 border-dashed border-border py-6 sm:mb-24"
     >
       <div className="pl-6">
         <Image
