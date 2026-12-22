@@ -48,7 +48,7 @@ export default async function ComponentDetailPage({
         <IoArrowBack size={16} /> Components
       </Link>
 
-      <h1 className="text-3xl font-semibold tracking-tighter text-zinc-800 dark:text-zinc-200">
+      <h1 className="text-3xl font-semibold tracking-tight text-zinc-800 sm:text-4xl dark:text-zinc-200">
         {comp.title}
       </h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-zinc-500 dark:text-zinc-400">
@@ -65,9 +65,9 @@ export default async function ComponentDetailPage({
 
       {comp.credits.length > 0 && (
         <div className="mt-8">
-          <h2 className="flex items-center gap-1.5 text-[15px] font-semibold tracking-tight text-zinc-800 dark:text-zinc-200">
+          <h2 className="flex items-center gap-1.5 text-2xl font-medium tracking-tight text-zinc-800 dark:text-zinc-200">
             Inspiration{" "}
-            <FiLink size={14} className="text-zinc-400" aria-hidden />
+            <FiLink size={18} className="text-zinc-400" aria-hidden />
           </h2>
           <ul className="mt-2 list-disc pl-5 marker:text-zinc-300 dark:marker:text-zinc-600">
             {comp.credits.map((c) => (

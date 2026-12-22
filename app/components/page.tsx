@@ -8,7 +8,7 @@ export default function ComponentsPage() {
   return (
     <div className="px-6">
       <div>
-        <h1 className="text-4xl font-medium tracking-tight">Components</h1>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Components</h1>
         <p className="mt-4 text-lg font-normal text-zinc-500 dark:text-zinc-400">
           A collection of reusable components.
         </p>
@@ -42,7 +42,7 @@ export default function ComponentsPage() {
                 />
               </div>
               <div>
-                <p className="text-xl font-bold text-neutral-700 dark:text-neutral-100">
+                <p className="text-xl font-semibold text-neutral-700 dark:text-neutral-100">
                   {component.title}
                 </p>
                 <p className="mt-1 line-clamp-2 text-sm font-normal text-neutral-500 dark:text-neutral-300">

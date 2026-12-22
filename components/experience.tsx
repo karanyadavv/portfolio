@@ -43,7 +43,7 @@ export default function Experience() {
                       </span>
                     </span>
                     <span className="flex min-w-0 flex-col items-start">
-                      <span className="max-w-full truncate text-[1.05rem] font-semibold leading-[1.05] tracking-tight text-gray-800 dark:text-zinc-100 sm:text-[1.2rem]">
+                      <span className="max-w-full truncate text-xl font-semibold leading-[1.05] tracking-tight text-gray-800 dark:text-zinc-100">
                         {item.title}
                       </span>
                     </span>

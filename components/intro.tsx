@@ -36,7 +36,7 @@ export default function Intro() {
       </div>
       <div className="px-6 md:flex md:justify-between">
         <div className="">
-          <h1 className="mt-4 flex flex-col text-balance text-left text-xl font-semibold leading-[1.2] tracking-tight sm:text-3xl">
+          <h1 className="mt-4 flex flex-col text-balance text-left text-3xl font-semibold leading-[1.2] tracking-tight sm:text-4xl">
             Karan Yadav
           </h1>
           <div className="text-pretty text-base font-medium leading-relaxed text-gray-500">
