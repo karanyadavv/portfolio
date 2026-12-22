@@ -22,12 +22,24 @@ html {
 }
 
 @layer base {
+  body {
+    font-weight: 420;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto;
+  }
+
   ::selection {
     background-color: var(--selection-bg);
   }
 }
 
 @layer utilities {
+  /* Smintfy-style: variable Inter reads crisper at 420 than 400 */
+  .font-normal {
+    font-weight: 420;
+  }
+
   /* hide scrollbar but keep scroll */
   .no-scrollbar {
     -ms-overflow-style: none;

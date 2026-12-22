@@ -9,7 +9,11 @@ import { Inter } from "next/font/google";
 import { Toaster } from "react-hot-toast";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-inter",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Karan Yadav",
@@ -42,9 +46,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="!scroll-smooth">
+    <html lang="en" className={`${inter.variable} !scroll-smooth`}>
       <body
-        className={`${inter.className} text-gray-750 relative mx-auto max-w-4xl bg-gray-100 pt-28 dark:bg-stone-950 dark:text-zinc-200 dark:text-opacity-90 sm:pt-36`}
+        className={`font-sans font-normal antialiased text-gray-750 relative mx-auto max-w-4xl bg-gray-100 pt-28 dark:bg-stone-950 dark:text-zinc-200 dark:text-opacity-90 sm:pt-36`}
       >
         <PostHogInit />
         <div className="absolute left-0 top-0 hidden h-full overflow-hidden border-l-2 border-dashed border-border [mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_80%,transparent_100%)] sm:block" />
