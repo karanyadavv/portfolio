@@ -21,7 +21,7 @@ export type ComponentMeta = {
 const CONTENT_DIR = path.join(process.cwd(), "content", "components");
 
 function extractCode(rawBody: string): string {
-  const match = rawBody.match(/```(?:tsx|ts|jsx|js)?\n([\s\S]*?)```/);
+  const match = rawBody.match(/```(?:tsx|ts|jsx|js)?\r?\n([\s\S]*?)```/);
   return match ? match[1].trim() : "";
 }
 

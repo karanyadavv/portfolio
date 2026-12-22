@@ -5,9 +5,9 @@ import { FiLink } from "react-icons/fi";
 import { codeToHtml } from "shiki";
 import { getAllSlugs, getComponent } from "@/lib/components.server";
 import { ComponentPreview } from "@/components/component-preview";
-import { ElevenLabsButton } from "@/registry/components/elevenlabs-button";
-import { TryProvenButton } from "@/registry/components/try-proven-button";
-import { LogTaskCheckbox } from "@/registry/components/log-task-checkbox";
+import { ComponentPreviewLoader } from "@/components/component-preview-loader";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return getAllSlugs()
@@ -21,21 +21,6 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
   return { title: `${comp.title} — Components`, description: comp.description };
 }
 
-const previewMap: Record<
-  string,
-  React.ComponentType<{ replayKey?: number }>
-> = {
-  "elevenlabs-button": ElevenLabsButton as unknown as React.ComponentType<{
-    replayKey?: number;
-  }>,
-  "try-proven-button": TryProvenButton as unknown as React.ComponentType<{
-    replayKey?: number;
-  }>,
-  "log-task-checkbox": LogTaskCheckbox as unknown as React.ComponentType<{
-    replayKey?: number;
-  }>,
-};
-
 export default async function ComponentDetailPage({
   params,
 }: {
@@ -43,8 +28,6 @@ export default async function ComponentDetailPage({
 }) {
   const comp = getComponent(params.slug);
   if (!comp) notFound();
-
-  const PreviewComp = previewMap[comp.slug] ?? null;
 
   const highlightedHtml = comp.code
     ? await codeToHtml(comp.code, {
@@ -76,23 +59,7 @@ export default async function ComponentDetailPage({
         <ComponentPreview
           code={comp.code}
           highlightedHtml={highlightedHtml}
-          preview={
-            PreviewComp ? (
-              <PreviewWrapper Preview={PreviewComp} />
-            ) : (
-              <div className="text-sm text-zinc-500">
-                No preview registered for <code>{comp.slug}</code>. Add one in
-                <code className="mx-1 rounded bg-zinc-100 px-1 dark:bg-zinc-800">
-                  registry/components/{comp.slug}.tsx
-                </code>
-                and map it in
-                <code className="mx-1 rounded bg-zinc-100 px-1 dark:bg-zinc-800">
-                  app/components/[slug]/page.tsx
-                </code>
-                .
-              </div>
-            )
-          }
+          preview={<ComponentPreviewLoader slug={comp.slug} />}
         />
       </div>
 
@@ -120,15 +87,4 @@ export default async function ComponentDetailPage({
       )}
     </div>
   );
-}
-
-// wrapper to wire replayKey from ComponentPreview into preview if needed
-function PreviewWrapper({
-  Preview,
-}: {
-  Preview: React.ComponentType<{ replayKey?: number }>;
-}) {
-  // ComponentPreview handles its own replayKey for remount; we also pass a key
-  // via remount — for simple previews just render directly.
-  return <Preview />;
 }
