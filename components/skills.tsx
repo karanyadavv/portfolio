@@ -16,8 +16,8 @@ export default function Skills() {
     if (!el) return;
 
     if (typeof IntersectionObserver === "undefined") {
-      setInView(true);
-      return;
+      const timeoutId = window.setTimeout(() => setInView(true), 0);
+      return () => window.clearTimeout(timeoutId);
     }
 
     const observer = new IntersectionObserver(

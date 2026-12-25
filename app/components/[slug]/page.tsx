@@ -15,8 +15,13 @@ export function generateStaticParams() {
     .map((slug) => ({ slug }));
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const comp = getComponent(params.slug);
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const comp = getComponent(slug);
   if (!comp) return { title: "Component not found" };
   return { title: `${comp.title} — Components`, description: comp.description };
 }
@@ -24,9 +29,10 @@ export function generateMetadata({ params }: { params: { slug: string } }) {
 export default async function ComponentDetailPage({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }) {
-  const comp = getComponent(params.slug);
+  const { slug } = await params;
+  const comp = getComponent(slug);
   if (!comp) notFound();
 
   const highlightedHtml = comp.code
