@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import clsx from "clsx";
-import { CgWorkAlt } from "react-icons/cg";
 import { FiChevronDown } from "react-icons/fi";
+import BriefcaseIcon from "./briefcase-icon";
 import SectionHeading from "./section-heading";
 import { experiencesData } from "@/lib/data";
 import { useSectionInView } from "@/lib/hooks";
@@ -38,7 +38,7 @@ export default function Experience() {
                 <span className="flex min-w-0 flex-1 items-center gap-3">
                   <span className="flex size-11 shrink-0 items-center justify-center rounded-[10px] border border-border bg-white p-[2px] dark:bg-transparent sm:size-12">
                     <span className="flex h-full w-full items-center justify-center rounded-[8px] border border-border bg-white text-xl text-gray-700 dark:bg-white/[0.04] dark:text-zinc-200">
-                      <CgWorkAlt aria-hidden="true" />
+                      <BriefcaseIcon isOpen={isOpen} />
                     </span>
                   </span>
                   <span className="flex min-w-0 flex-col items-start">
