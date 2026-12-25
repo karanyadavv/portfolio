@@ -1,7 +1,11 @@
 "use client";
 import { useState } from "react";
-import { HiOutlineRefresh } from "react-icons/hi";
-import { FiCopy, FiCheck } from "react-icons/fi";
+import {
+  CopyButton,
+  PreviewTab,
+  PreviewTabs,
+  ReplayButton,
+} from "./component-preview-controls";
 
 type Props = {
   preview: React.ReactNode;
@@ -16,16 +20,8 @@ export function ComponentPreview({
   highlightedHtml,
   onReplay,
 }: Props) {
-  const [tab, setTab] = useState<"preview" | "code">("preview");
-  const [copied, setCopied] = useState(false);
+  const [tab, setTab] = useState<PreviewTab>("preview");
   const [replayKey, setReplayKey] = useState(0);
-
-  const handleCopy = async () => {
-    if (!code) return;
-    await navigator.clipboard.writeText(code);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1500);
-  };
 
   const handleReplay = () => {
     setReplayKey((k) => k + 1);
@@ -36,48 +32,13 @@ export function ComponentPreview({
     <div className="overflow-hidden rounded-xl border border-border bg-white dark:bg-zinc-900">
       {/* Tabs */}
       <div className="flex items-center justify-between border-b border-border px-2">
-        <div className="flex gap-1">
-          <button
-            onClick={() => setTab("preview")}
-            className={`px-3 py-2.5 text-sm font-medium transition ${
-              tab === "preview"
-                ? "border-b-2 border-zinc-900 text-zinc-900 dark:border-white dark:text-white"
-                : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
-            }`}
-          >
-            Preview
-          </button>
-          <button
-            onClick={() => setTab("code")}
-            className={`px-3 py-2.5 text-sm font-medium transition ${
-              tab === "code"
-                ? "border-b-2 border-zinc-900 text-zinc-900 dark:border-white dark:text-white"
-                : "text-zinc-500 hover:text-zinc-700 dark:text-zinc-400 dark:hover:text-zinc-200"
-            }`}
-          >
-            Code
-          </button>
-        </div>
+        <PreviewTabs activeTab={tab} onChange={setTab} />
 
         <div className="flex items-center gap-1">
           {tab === "preview" && (
-            <button
-              onClick={handleReplay}
-              aria-label="Replay animation"
-              className="rounded-md p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-              title="Replay"
-            >
-              <HiOutlineRefresh size={16} />
-            </button>
+            <ReplayButton spinCount={replayKey} onClick={handleReplay} />
           )}
-          <button
-            onClick={handleCopy}
-            aria-label="Copy code"
-            className="rounded-md p-2 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-white"
-            title={copied ? "Copied" : "Copy code"}
-          >
-            {copied ? <FiCheck size={16} /> : <FiCopy size={16} />}
-          </button>
+          <CopyButton code={code} />
         </div>
       </div>
 
