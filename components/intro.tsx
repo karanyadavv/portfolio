@@ -51,7 +51,7 @@ export default function Intro() {
         </div>
         <div className="text-md mt-4 flex flex-row items-center justify-start gap-4 font-medium md:flex">
           <Link
-            className="hover:opacity-80"
+            className="icon-link"
             href="mailto:karanyadav729@gmail.com"
             target="_blank"
             aria-label="Send email"
@@ -61,7 +61,7 @@ export default function Intro() {
           </Link>
 
           <Link
-            className="hover:opacity-80"
+            className="icon-link"
             href="https://drive.google.com/file/d/1KVH9EVvEFm_0CzBK1VsBKgqG1O-jLJjb/view?usp=sharing"
             target="_blank"
             download
@@ -72,7 +72,7 @@ export default function Intro() {
           </Link>
 
           <Link
-            className="hover:opacity-80"
+            className="icon-link"
             href="https://linkedin.com/in/karankumar-yadav"
             target="_blank"
             aria-label="View my linkedin profile"
@@ -82,7 +82,7 @@ export default function Intro() {
           </Link>
 
           <Link
-            className="hover:opacity-80"
+            className="icon-link"
             href="https://github.com/karanyadavv"
             target="_blank"
             aria-label="View my github profile"

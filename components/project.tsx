@@ -46,6 +46,7 @@ export default function Project({
           </p>
           <div className="my-4 flex space-x-4">
             <Link
+              className="icon-link"
               href={liveUrl}
               target="_blank"
               onClick={() => captureProjectLinkClick("live_demo")}
@@ -53,6 +54,7 @@ export default function Project({
               <FaExternalLinkAlt />
             </Link>
             <Link
+              className="icon-link"
               href={githubUrl}
               target="_blank"
               onClick={() => captureProjectLinkClick("source_code")}
